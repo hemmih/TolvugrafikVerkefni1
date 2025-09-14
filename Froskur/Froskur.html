@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="is">
+<head>
+  <meta charset="utf-8" />
+  <title>Fríða á flakki</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 16px; }
+    #hud { display:flex; gap:16px; align-items:center; margin-bottom:8px; flex-wrap:wrap; }
+    #gl-canvas { border:1px solid #aaa; display:block; }
+    #strik { display:flex; gap:6px; margin-top:8px; min-height:28px; align-items:center; }
+    .tick { width:18px; height:18px; border:1px solid #444; }
+    .tick.full { background:#222; }
+    button { padding:6px 10px; }
+  </style>
+</head>
+<body>
+  <div id="hud">
+    <div><strong>Stig:</strong> <span id="score">0</span></div>
+    <div><strong>Líf:</strong> <span id="lives">3</span></div>
+    <button id="resetBtn">Restart</button>
+    <span style="opacity:.7">Stjórnun: Með örva tökkum ( ← (left), ↑ (up), → (right), ↓ (down))</span>
+  </div>
+
+  <canvas id="gl-canvas" width="640" height="640"></canvas>
+  <div id="strik" aria-label="Stigaslá (10 strik)"></div>
+
+  <script src="../Common/webgl-utils.js"></script>
+  <script src="../Common/initShaders.js"></script>
+  <script src="../Common/MV.js"></script>
+
+  <script id="vertex-shader" type="x-shader/x-vertex">
+  attribute vec2 a_position;
+  attribute vec3 a_color;
+  varying vec3 v_color;
+  uniform vec2 u_translate;
+  uniform vec2 u_scale;
+  void main() {
+    vec2 p = a_position * u_scale + u_translate;
+    gl_Position = vec4(p, 0.0, 1.0);
+    v_color = a_color;
+  }
+  </script>
+
+  <script id="fragment-shader" type="x-shader/x-fragment">
+  precision mediump float;
+  varying vec3 v_color;
+  void main() { gl_FragColor = vec4(v_color, 1.0); }
+  </script>
+
+  <script src="Froskur.js"></script>
+</body>
+</html>
